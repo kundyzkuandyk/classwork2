@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wikipedia API Search</title>
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 40px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000;
+      margin-left: 15px;
+    }
+
+    .sub-nav {
+      background-color: #f5c8f5;
+      text-align: center;
+      padding: 8px;
+      font-size: 13px;
+    }
+
+    .sub-nav a {
+      text-decoration: none;
+      color: #000;
+      margin: 0 4px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .main-title {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 40px;
+    }
+
+    .wiki-hero {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .logo-img {
+      width: 140px;
+    }
+
+    .wiki-label {
+      letter-spacing: 4px;
+      font-size: 20px;
+      margin: 15px 0;
+    }
+
+    .search-box {
+      display: inline-flex;
+      border: 1px solid #ccc;
+      width: 300px;
+    }
+
+    .search-box input {
+      border: none;
+      padding: 8px;
+      flex-grow: 1;
+      outline: none;
+    }
+
+    .search-box button {
+      background: #fff;
+      border: none;
+      padding: 0 10px;
+      cursor: pointer;
+      color: #999;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      border: 1px solid #eee;
+      padding: 15px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+    .card:hover {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 12px;
+      color: #444;
+      line-height: 1.4;
+    }
+    .button1 {
+      display: none;
+    }
+  </style>
+  <body>
+    <header>
+      <nav class="top-nav">
+        <span class="logo">The Ultimate API Challenge</span>
+        <div class="nav-links">
+          <a href="#">About</a>
+          <a href="#">Challenges</a>
+          <a href="#">Support ♥</a>
+        </div>
+      </nav>
+      <div class="sub-nav">
+        <a href="#">intro</a> | <a href="#">preview</a> |
+        <a href="#">challenge links</a> | <a href="#">useful resources</a> |
+        <a href="#">hints</a> | <a href="#">api url</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1 class="main-title">What will you build?</h1>
+
+      <section class="wiki-hero">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/en/thumb/8/80/Wikipedia-logo-v2.svg/1200px-Wikipedia-logo-v2.svg.png"
+          alt="Wiki"
+          class="logo-img"
+        />
+        <h2 class="wiki-label">WIKIPEDIA API</h2>
+        <div class="search-box">
+          <input type="text" value="API" />
+          <button type="submit" class="button">🔍</button>
+          <button type="submit" class="button1">🔍</button>
+        </div>
+      </section>
+
+      <section class="results-grid"></section>
+    </main>
+    <script>
+      const btn = document.querySelector(".button");
+      const URL = "./data.json";
+
+      const btn1 = document.querySelector(".button1");
+      async function addMain() {
+        const input1 = document.querySelector("input").value.trim(); // get value when clicked
+
+        const promise1 = await fetch(URL);
+        const data1 = await promise1.json();
+
+        for (let i = 0; i < data1.articles.length; i++) {
+          const box1 = document.createElement("div");
+          box1.innerHTML = `
+            <div class="card">
+          <h3>${data1.articles[i].title}</h3>
+          <p>
+          ${data1.articles[i].description}
+          </p>
+        </div>
+            `;
+          document.querySelector(".results-grid").appendChild(box1);
+        }
+      }
+      btn1.addEventListener("click", addMain());
+
+      async function addCard() {
+        const input = document.querySelector("input").value.trim(); // get value when clicked
+
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        console.log(data);
+        const box = document.createElement("div");
+
+        for (let i = 0; i < data.articles.length; i++) {
+          if (input.toLowerCase() === data.articles[i].title.toLowerCase()) {
+            box.innerHTML = `
+            <div class="card">
+          <h3>${data.articles[i].title}</h3>
+          <p>
+          ${data.articles[i].description}
+          </p>
+        </div>
+            `;
+          }
+          document.querySelector(".results-grid").innerHTML = " ";
+          document.querySelector(".results-grid").appendChild(box);
+        }
+      }
+
+      btn.addEventListener("click", addCard);
+    </script>
+  </body>
+</html>
